@@ -1,0 +1,2078 @@
+
+### /v1/announce/
+
+#### GET
+##### Summary
+
+获取最新公告
+
+##### Description
+
+获取最新公告 分页 强制逆序 开始时间 结束时间 之内
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| offset | query | 偏移量 | No | integer |
+| limit | query | 限制量 | No | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [ [model.AnnounceJson](#modelannouncejson) ] |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### POST
+##### Summary
+
+创建公告
+
+##### Description
+
+创建公告
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| req | body | 创建公告请求 | Yes | [model.CreateAnnounceRequest](#modelcreateannouncerequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Created | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/announce/all
+
+#### GET
+##### Summary
+
+获取公告列表
+
+##### Description
+
+获取公告列表 分页 可按标题 开始时间 结束时间 (时间之内\|之外 两种模式)过滤
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| req | body | 获取公告列表请求 | Yes | [model.AllAnnounceRequest](#modelallannouncerequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [ [model.AnnounceJson](#modelannouncejson) ] |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/announce/{id}
+
+#### GET
+##### Summary
+
+获取公告
+
+##### Description
+
+获取公告
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 公告ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### PUT
+##### Summary
+
+更新公告
+
+##### Description
+
+更新公告
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 公告ID | Yes | integer |
+| req | body | 更新公告请求 | Yes | [model.UpdateAnnounceRequest](#modelupdateannouncerequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### DELETE
+##### Summary
+
+删除公告
+
+##### Description
+
+删除公告
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 公告ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/announce/{id}/hit
+
+#### PUT
+##### Summary
+
+点击公告
+
+##### Description
+
+点击公告 增加点击量 默认单个用户单篇文章12h只能点击一次
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 公告ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/comment/{id}
+
+#### DELETE
+##### Summary
+
+删除评论
+
+##### Description
+
+删除评论 删除者必须是评论的创建者
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 评论id | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/comment/{id}/force
+
+#### DELETE
+##### Summary
+
+删除评论(管理员)
+
+##### Description
+
+删除评论
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 评论id | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/item
+
+#### GET
+##### Summary
+
+获取所有物品信息
+
+##### Description
+
+获取所有物品信息 分页
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| order_by | query | 排序字段 | No | string |
+| offset | query | 偏移量 | No | integer |
+| limit | query | 限制量 | No | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [ [model.ItemJson](#modelitemjson) ] |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### POST
+##### Summary
+
+创建物品
+
+##### Description
+
+创建物品
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| item | body | 物品信息 | Yes | [model.CreateItemRequest](#modelcreateitemrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Created | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/item/{id}
+
+#### GET
+##### Summary
+
+获取某ID物品信息
+
+##### Description
+
+通过ID获取某物品信息
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 物品ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### POST
+##### Summary
+
+添加物品数量(进货)
+
+##### Description
+
+添加物品数量(进货)
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 物品ID | Yes | integer |
+| req | body | 物品数量 | Yes | [model.AddItemRequest](#modeladditemrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### DELETE
+##### Summary
+
+删除物品
+
+##### Description
+
+删除物品
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 物品ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/item/{name}
+
+#### GET
+##### Summary
+
+获取某名称物品信息
+
+##### Description
+
+通过名称获取某物品信息
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | 物品名称 | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/item/{name}/fuzzy
+
+#### GET
+##### Summary
+
+获取大概是某些名称的物品们的信息
+
+##### Description
+
+通过名称获取大概是某些名称的物品们的信息
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | 物品名称 | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [ [model.ItemJson](#modelitemjson) ] |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/login
+
+#### POST
+##### Summary
+
+用户登录
+
+##### Description
+
+用户登录
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body | 登录信息 | Yes | [model.LoginRequest](#modelloginrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | string |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order
+
+#### POST
+##### Summary
+
+创建订单
+
+##### Description
+
+创建订单
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| req | body | 请求参数 | Yes | [model.CreateOrderRequest](#modelcreateorderrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | 返回结果 不作任何保证 | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/all
+
+#### GET
+##### Summary
+
+获取所有订单
+
+##### Description
+
+获取所有订单 分页 默认正序 可按照 标题 用户 订单状态 多个Tag(与\|或 两种模式)过滤
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| req | body | 请求参数 | Yes | [model.AllOrderRequest](#modelallorderrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | 返回结果 带Tag | [ [model.OrderJson](#modelorderjson) ] |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/repairer
+
+#### GET
+##### Summary
+
+获取当前维修工的订单
+
+##### Description
+
+获取当前维修工的订单 分页 默认逆序 可按照是否本人正在维修过滤
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| req | body | 请求参数 | Yes | [model.RepairerOrderRequest](#modelrepairerorderrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | 返回结果 带Tag | [ [model.OrderJson](#modelorderjson) ] |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/repairer/{id:uint}
+
+#### GET
+##### Summary
+
+获取某维修工的订单
+
+##### Description
+
+通过维修工ID获取某维修工的订单 分页 默认逆序 可按照是否该人正在维修过滤
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| req | body | 请求参数 | Yes | [model.RepairerOrderRequest](#modelrepairerorderrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | 返回结果 带Tag | [ [model.OrderJson](#modelorderjson) ] |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/user
+
+#### GET
+##### Summary
+
+获取当前用户的订单
+
+##### Description
+
+获取当前用户的订单 分页 默认逆序 可按照订单状态过滤
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| req | body | 请求参数 | Yes | [model.UserOrderRequest](#modeluserorderrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | 返回结果 带Tag | [ [model.OrderJson](#modelorderjson) ] |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/{id:uint}
+
+#### GET
+##### Summary
+
+获取某个订单
+
+##### Description
+
+通过ID获取某个订单
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | 返回结果 带Tag 带Comment | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### PUT
+##### Summary
+
+更新订单
+
+##### Description
+
+更新订单 操作者需为订单创建者
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单ID | Yes | integer |
+| req | body | 请求参数 | Yes | [model.UpdateOrderRequest](#modelupdateorderrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/{id:uint}/appraise
+
+#### POST
+##### Summary
+
+评价订单
+
+##### Description
+
+评价订单 从 已完成 到 已评价
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单ID | Yes | integer |
+| appraisal | query | 评价分数 | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/{id:uint}/assign
+
+#### POST
+##### Summary
+
+指派订单
+
+##### Description
+
+指派订单 从 待处理 到 已接单
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单ID | Yes | integer |
+| repairer | query | 维修工ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/{id:uint}/cancel
+
+#### POST
+##### Summary
+
+取消订单
+
+##### Description
+
+取消订单 从 除已完成 已评价外的状态 到 已取消 操作者只能是订单创建者
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/{id:uint}/complete
+
+#### POST
+##### Summary
+
+完成订单
+
+##### Description
+
+完成订单 从 已接单 到 已完成 操作者只能是当前维修工
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/{id:uint}/force
+
+#### PUT
+##### Summary
+
+更新订单(管理员)
+
+##### Description
+
+更新订单(管理员)
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单ID | Yes | integer |
+| req | body | 请求参数 | Yes | [model.UpdateOrderRequest](#modelupdateorderrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/{id:uint}/hold
+
+#### POST
+##### Summary
+
+挂起订单
+
+##### Description
+
+挂起订单 从 待处理 到 挂单
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/{id:uint}/reject
+
+#### POST
+##### Summary
+
+拒绝订单
+
+##### Description
+
+拒绝订单 从 待处理 到 已拒绝
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/{id:uint}/release
+
+#### POST
+##### Summary
+
+释放订单
+
+##### Description
+
+释放订单 从 已接单 已完成 上报中 挂单 已拒绝 到 待处理
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/{id:uint}/report
+
+#### POST
+##### Summary
+
+上报订单
+
+##### Description
+
+上报订单 从 已接单 到 上报中 操作者只能是当前维修工
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/{id:uint}/selfassign
+
+#### POST
+##### Summary
+
+自指派订单
+
+##### Description
+
+自指派订单 从 待处理 到 已接单
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/{id}/comment
+
+#### GET
+##### Summary
+
+获取订单的评论信息
+
+##### Description
+
+获取订单的评论信息 分页 操作者必须是订单的创建者 或 曾经被分配给该订单的维修工
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单id | Yes | integer |
+| order_by | query | 排序字段 | No | string |
+| offset | query | 偏移量 | No | integer |
+| limit | query | 限制量 | No | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [ [model.CommentJson](#modelcommentjson) ] |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### POST
+##### Summary
+
+创建评论
+
+##### Description
+
+创建评论 创建者必须是订单的创建者 或 曾经被分配给该订单的维修工
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单id | Yes | integer |
+| body | body | 评论信息 | Yes | [model.CreateCommentRequest](#modelcreatecommentrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Created | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/{id}/comment/force
+
+#### GET
+##### Summary
+
+获取订单的评论信息(管理员)
+
+##### Description
+
+获取任意订单的评论信息 分页
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单id | Yes | integer |
+| order_by | query | 排序字段 | No | string |
+| offset | query | 偏移量 | No | integer |
+| limit | query | 限制量 | No | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [ [model.CommentJson](#modelcommentjson) ] |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/order/{id}/repairer
+
+#### POST
+##### Summary
+
+消耗物品数量(订单消耗)
+
+##### Description
+
+消耗物品数量(订单消耗)
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单ID | Yes | integer |
+| req | body | 物品数量 | Yes | [model.ConsumeItemRequest](#modelconsumeitemrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/permission/all
+
+#### GET
+##### Summary
+
+获取所有权限信息
+
+##### Description
+
+获取所有权限信息 不分页
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [ [model.PermissionJson](#modelpermissionjson) ] |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/permission/{name}
+
+#### GET
+##### Summary
+
+获取当前用户权限信息
+
+##### Description
+
+获取当前用户权限信息
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | 权限名 | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/register
+
+#### POST
+##### Summary
+
+用户注册
+
+##### Description
+
+用户注册
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body | 注册信息 | Yes | [model.RegisterUserRequest](#modelregisteruserrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Created | string |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/renew
+
+#### POST
+##### Summary
+
+用户登录续期
+
+##### Description
+
+用户登录续期
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | string |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/role
+
+#### GET
+##### Summary
+
+获取当前用户角色信息
+
+##### Description
+
+获取当前用户角色信息
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### PUT
+##### Summary
+
+更新角色
+
+##### Description
+
+更新角色
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body | 更新角色请求 | Yes | [model.UpdateRoleRequest](#modelupdaterolerequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### POST
+##### Summary
+
+创建角色
+
+##### Description
+
+创建角色
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body | 创建角色请求 | Yes | [model.CreateRoleRequest](#modelcreaterolerequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Created | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/role/all
+
+#### GET
+##### Summary
+
+获取所有角色
+
+##### Description
+
+获取所有角色 不分页
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [ [model.RoleJson](#modelrolejson) ] |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/role/{name}
+
+#### GET
+##### Summary
+
+获取某角色信息
+
+##### Description
+
+通过角色名获取某角色信息
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | 角色名 | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### DELETE
+##### Summary
+
+删除角色
+
+##### Description
+
+删除角色
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | 角色名 | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/role/{name}/default
+
+#### PUT
+##### Summary
+
+设置默认角色
+
+##### Description
+
+设置默认角色(用户注册时的默认角色)
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | 角色名 | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/role/{name}/guest
+
+#### PUT
+##### Summary
+
+设置游客角色
+
+##### Description
+
+设置游客角色(用户未登录时的默认角色)
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | 角色名 | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/tag
+
+#### POST
+##### Summary
+
+创建标签
+
+##### Description
+
+创建标签
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body | 创建标签请求 | Yes | [model.CreateTagRequest](#modelcreatetagrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Created | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/tag/sort
+
+#### GET
+##### Summary
+
+获取所有标签分类
+
+##### Description
+
+获取所有标签分类
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [ string ] |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/tag/sort/{name}
+
+#### GET
+##### Summary
+
+获取某分类下的所有标签
+
+##### Description
+
+通过分类名获取某分类下的所有标签
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| name | path | 分类名 | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [ [model.TagJson](#modeltagjson) ] |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/tag/{id}
+
+#### GET
+##### Summary
+
+获取某标签信息
+
+##### Description
+
+通过ID获取某标签信息
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 标签ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### DELETE
+##### Summary
+
+删除标签
+
+##### Description
+
+通过ID删除标签
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 标签ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/user
+
+#### GET
+##### Summary
+
+获取当前登录用户信息
+
+##### Description
+
+获取当前登录用户信息 附带角色和权限信息
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### PUT
+##### Summary
+
+更新当前用户
+
+##### Description
+
+更新当前用户 除角色和分组外其他字段可更新
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body | 更新信息 | Yes | [model.UpdateUserRequest](#modelupdateuserrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### POST
+##### Summary
+
+创建用户(管理员)
+
+##### Description
+
+创建用户 所有字段都可设置 普通用户应使用注册，而不是这个创建
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body | 创建信息 | Yes | [model.CreateUserRequest](#modelcreateuserrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Created | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/user/all
+
+#### GET
+##### Summary
+
+获取所有用户信息
+
+##### Description
+
+获取所有用户信息 用户名 昵称查找 分页
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| order_by | query | 排序字段 | No | string |
+| offset | query | 偏移量 | No | integer |
+| limit | query | 限制量 | No | integer |
+| name | query | 用户名 | No | string |
+| display_name | query | 昵称 | No | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/user/{id}
+
+#### GET
+##### Summary
+
+获取某用户信息
+
+##### Description
+
+通过ID获取某用户信息
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 用户ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### PUT
+##### Summary
+
+更新用户(管理员)
+
+##### Description
+
+通过ID更新用户 所有字段都可更新
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 用户ID | Yes | string |
+| body | body | 更新信息 | Yes | [model.UpdateUserRequest](#modelupdateuserrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### DELETE
+##### Summary
+
+删除用户(管理员)
+
+##### Description
+
+通过ID删除用户
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 用户ID | Yes | string |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/wxlogin
+
+#### POST
+##### Summary
+
+微信登录
+
+##### Description
+
+微信登录
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body | 登录信息 | Yes | [model.WxLoginRequest](#modelwxloginrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | string |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### Models
+
+#### model.AddItemRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| item_id | integer |  | No |
+| num | integer |  | No |
+| price | number |  | No |
+
+#### model.AllAnnounceRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| endTime | integer |  | No |
+| inclusive | boolean |  | No |
+| limit | integer |  | No |
+| offset | integer |  | No |
+| order_by | string |  | No |
+| startTime | integer |  | No |
+| title | string |  | No |
+
+#### model.AllOrderRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| conjunctve | boolean |  | No |
+| limit | integer |  | No |
+| offset | integer |  | No |
+| order_by | string |  | No |
+| status | integer |  | No |
+| tags | [ integer ] |  | No |
+| title | string |  | No |
+| userID | integer |  | No |
+
+#### model.AnnounceJson
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| content | string |  | No |
+| created_at | integer |  | No |
+| end_time | integer |  | No |
+| hits | integer |  | No |
+| id | integer |  | No |
+| start_time | integer |  | No |
+| title | string |  | No |
+| updated_at | integer |  | No |
+
+#### model.ApiJson
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| code | integer |  | No |
+| data |  |  | No |
+| msg | string |  | No |
+| status | boolean |  | No |
+
+#### model.CommentJson
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| content | string |  | No |
+| created_at | integer |  | No |
+| id | integer |  | No |
+| order_id | integer |  | No |
+| sequence_num | integer |  | No |
+| user_id | integer |  | No |
+| user_name | string |  | No |
+
+#### model.ConsumeItemRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| item_id | integer |  | No |
+| num | integer |  | No |
+| order_id | integer |  | No |
+| price | number |  | No |
+
+#### model.CreateAnnounceRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| content | string |  | Yes |
+| end_time | integer |  | No |
+| start_time | integer |  | No |
+| title | string |  | Yes |
+
+#### model.CreateCommentRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| content | string |  | No |
+
+#### model.CreateItemRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| discription | string |  | No |
+| name | string |  | Yes |
+
+#### model.CreateOrderRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| add_tags | [ integer ] |  | No |
+| address | string |  | Yes |
+| contact_name | string |  | Yes |
+| contact_phone | string |  | Yes |
+| content | string |  | Yes |
+| title | string |  | Yes |
+
+#### model.CreateRoleRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| display_name | string |  | Yes |
+| inheritance | [ string ] |  | No |
+| name | string |  | Yes |
+| permissions | [ string ] |  | No |
+
+#### model.CreateTagRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| level | integer |  | No |
+| name | string |  | Yes |
+| sort | string |  | Yes |
+
+#### model.CreateUserRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| display_name | string |  | Yes |
+| division_id | integer |  | No |
+| email | string |  | No |
+| name | string |  | Yes |
+| password | string |  | Yes |
+| phone | string |  | No |
+| real_name | string |  | No |
+| role_name | string |  | No |
+
+#### model.ItemJson
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| count | integer |  | No |
+| discription | string |  | No |
+| id | integer |  | No |
+| name | string |  | No |
+
+#### model.LoginRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| account | string |  | Yes |
+| password | string |  | No |
+
+#### model.OrderJson
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| address | string |  | No |
+| allow_comment | boolean |  | No |
+| appraise | integer |  | No |
+| comments | [ [model.CommentJson](#modelcommentjson) ] |  | No |
+| contact_name | string |  | No |
+| contact_phone | string |  | No |
+| content | string |  | No |
+| created_at | integer |  | No |
+| id | integer |  | No |
+| status | integer |  | No |
+| tags | [ [model.TagJson](#modeltagjson) ] |  | No |
+| title | string |  | No |
+| updated_at | integer |  | No |
+| user | [model.UserJson](#modeluserjson) |  | No |
+| user_id | integer |  | No |
+
+#### model.PermissionJson
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| display_name | string |  | No |
+| name | string |  | No |
+
+#### model.RegisterUserRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| display_name | string |  | Yes |
+| email | string |  | No |
+| name | string |  | Yes |
+| password | string |  | Yes |
+| phone | string |  | No |
+| real_name | string |  | No |
+
+#### model.RepairerOrderRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| current | boolean |  | No |
+| limit | integer |  | No |
+| offset | integer |  | No |
+| order_by | string |  | No |
+
+#### model.RoleJson
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| default | boolean |  | No |
+| display_name | string |  | No |
+| guest | boolean |  | No |
+| inheritance | [ string ] |  | No |
+| name | string |  | No |
+| permissions | [ [model.PermissionJson](#modelpermissionjson) ] |  | No |
+
+#### model.TagJson
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| id | integer |  | No |
+| level | integer |  | No |
+| name | string |  | No |
+| sort | string |  | No |
+
+#### model.UpdateAnnounceRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| content | string |  | No |
+| end_time | integer |  | No |
+| start_time | integer |  | No |
+| title | string |  | No |
+
+#### model.UpdateOrderRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| add_tags | [ integer ] |  | No |
+| address | string |  | No |
+| contact_name | string |  | No |
+| contact_phone | string |  | No |
+| content | string |  | No |
+| del_tags | [ integer ] |  | No |
+| title | string |  | No |
+
+#### model.UpdateRoleRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| add_inheritance | [ string ] |  | No |
+| add_permissions | [ string ] |  | No |
+| del_inheritance | [ string ] |  | No |
+| del_permissions | [ string ] |  | No |
+| display_name | string |  | Yes |
+
+#### model.UpdateUserRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| display_name | string |  | No |
+| division_id | integer |  | No |
+| email | string |  | No |
+| name | string |  | No |
+| password | string |  | No |
+| phone | string |  | No |
+| real_name | string |  | No |
+| role_name | string |  | No |
+
+#### model.UserJson
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| display_name | string |  | No |
+| email | string |  | No |
+| id | integer |  | No |
+| login_time | integer |  | No |
+| name | string |  | No |
+| phone | string |  | No |
+| real_name | string |  | No |
+| role | [model.RoleJson](#modelrolejson) |  | No |
+| user_role | string |  | No |
+
+#### model.UserOrderRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| limit | integer |  | No |
+| offset | integer |  | No |
+| order_by | string |  | No |
+| status | integer |  | No |
+
+#### model.WxLoginRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| code | string |  | Yes |
