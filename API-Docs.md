@@ -72,7 +72,13 @@
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| body | body | 获取公告列表请求 | Yes | [model.AllAnnounceRequest](#modelallannouncerequest) |
+| title | query | 标题 | No | string |
+| start_time | query | 开始时间; unix timestamp in seconds (UTC); -1代表不限; 含本数 | No | string |
+| end_time | query | 结束时间; unix timestamp in seconds (UTC); -1代表不限; 含本数 | No | string |
+| inclusive | query | true: 查询开始时间晚于start,且结束时间早于end的(在某段时间内开始并结束的); false: 查询开始时间早于start,且结束时间晚于end的(在某段时间内都能看到的) | No | boolean |
+| order_by | query | 排序字段 (默认为ID正序) 只接受 | No | string |
+| offset | query | 偏移量 (默认为0) | No | integer |
+| limit | query | 每页数据量 (默认为50) | No | integer |
 
 ##### Responses
 
@@ -250,6 +256,118 @@
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
 | 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/division
+
+#### POST
+##### Summary
+
+创建分组
+
+##### Description
+
+创建分组
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body | 创建分组请求 | Yes | [model.CreateDivisionRequest](#modelcreatedivisionrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Created | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/division/{id}
+
+#### GET
+##### Summary
+
+获取某分组信息
+
+##### Description
+
+通过ID获取某分组信息
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 分组ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### PUT
+##### Summary
+
+更新分组
+
+##### Description
+
+更新分组
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body | 更新分组请求 | Yes | [model.UpdateDivisionRequest](#modelupdatedivisionrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### DELETE
+##### Summary
+
+删除分组
+
+##### Description
+
+删除分组
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 分组ID | Yes | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 204 | No Content | [model.ApiJson](#modelapijson) |
 | 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
 | 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
 | 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
@@ -525,12 +643,20 @@
 ##### Description
 
 获取所有订单 分页 默认正序 可按照 标题 用户 订单状态 多个Tag(与\|或 两种模式)过滤
+状态 0:非法 1:待处理 2:已接单 3:已完成 4:上报中 5:挂单 6:已取消 7:已拒绝 8:已评价
 
 ##### Parameters
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| body | body | 请求参数 | Yes | [model.AllOrderRequest](#modelallorderrequest) |
+| title | query | 标题 | No | string |
+| user_id | query | 用户ID | No | integer |
+| status | query | 订单状态 0:非法 1:待处理 2:已接单 3:已完成 4:上报中 5:挂单 6:已取消 7:已拒绝 8:已评价 | No | string |
+| tags | query | 若干 Tag 的 ID | No | [ string ] |
+| conjunctve | query | true: 查询包含所有Tag的订单, false: 查询包含任一Tag的订单 | No | boolean |
+| order_by | query | 排序字段 (默认为ID正序) 只接受 | No | string |
+| offset | query | 偏移量 (默认为0) | No | integer |
+| limit | query | 每页数据量 (默认为50) | No | integer |
 
 ##### Responses
 
@@ -559,7 +685,10 @@
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| body | body | 请求参数 | Yes | [model.RepairerOrderRequest](#modelrepairerorderrequest) |
+| current | query | 是否本人正在维修 | Yes | boolean |
+| order_by | query | 排序字段 (默认为ID正序) 只接受 | No | string |
+| offset | query | 偏移量 (默认为0) | No | integer |
+| limit | query | 每页数据量 (默认为50) | No | integer |
 
 ##### Responses
 
@@ -589,7 +718,10 @@
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
 | id | path | 维修工ID | Yes | integer |
-| body | body | 请求参数 | Yes | [model.RepairerOrderRequest](#modelrepairerorderrequest) |
+| current | query | 是否本人正在维修 | Yes | boolean |
+| order_by | query | 排序字段 (默认为ID正序) 只接受 | No | string |
+| offset | query | 偏移量 (默认为0) | No | integer |
+| limit | query | 每页数据量 (默认为50) | No | integer |
 
 ##### Responses
 
@@ -619,7 +751,10 @@
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| body | body | 请求参数 | Yes | [model.UserOrderRequest](#modeluserorderrequest) |
+| status | query | 订单状态 0:非法 1:待处理 2:已接单 3:已完成 4:上报中 5:挂单 6:已取消 7:已拒绝 8:已评价 | No | integer |
+| order_by | query | 排序字段 (默认为ID正序) 只接受 | No | string |
+| offset | query | 偏移量 (默认为0) | No | integer |
+| limit | query | 每页数据量 (默认为50) | No | integer |
 
 ##### Responses
 
@@ -864,6 +999,34 @@
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
 | 200 | OK | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+#### POST
+##### Summary
+
+创建评论(管理员)
+
+##### Description
+
+创建评论
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 订单id | Yes | integer |
+| body | body | 评论信息 | Yes | [model.CreateCommentRequest](#modelcreatecommentrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 201 | Created | [model.ApiJson](#modelapijson) & object |
 | 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
 | 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
 | 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
@@ -1188,7 +1351,7 @@
 
 ### /v1/renew
 
-#### POST
+#### GET
 ##### Summary
 
 用户登录续期
@@ -1467,7 +1630,7 @@
 
 | Code | Description | Schema |
 | ---- | ----------- | ------ |
-| 200 | OK | [ string ] |
+| 200 | OK | [model.ApiJson](#modelapijson) & object |
 | 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
 | 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
 | 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
@@ -1652,11 +1815,43 @@
 
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
-| order_by | query | 排序字段 | No | string |
-| offset | query | 偏移量 | No | integer |
-| limit | query | 每页数据量 | No | integer |
 | name | query | 用户名 | No | string |
 | display_name | query | 昵称 | No | string |
+| order_by | query | 排序字段 (默认为ID正序) 只接受 | No | string |
+| offset | query | 偏移量 (默认为0) | No | integer |
+| limit | query | 每页数据量 (默认为50) | No | integer |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | OK | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
+### /v1/user/division/{id}
+
+#### GET
+##### Summary
+
+获取某分组下的所有用户信息
+
+##### Description
+
+获取某分组下的所有用户信息 分页
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path | 分组ID | Yes | integer |
+| order_by | query | 排序字段 (默认为ID正序) 只接受 | No | string |
+| offset | query | 偏移量 (默认为0) | No | integer |
+| limit | query | 每页数据量 (默认为50) | No | integer |
 
 ##### Responses
 
@@ -1783,6 +1978,35 @@
 | 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
 | 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
 
+### /v1/wxregister
+
+#### POST
+##### Summary
+
+微信注册并登陆
+
+##### Description
+
+微信注册并登陆
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| body | body | 登录信息 | Yes | [model.WxRegisterRequest](#modelwxregisterrequest) |
+
+##### Responses
+
+| Code | Description | Schema |
+| ---- | ----------- | ------ |
+| 200 | JWT Token | [model.ApiJson](#modelapijson) & object |
+| 400 | Bad Request | [model.ApiJson](#modelapijson) & object |
+| 401 | Unauthorized | [model.ApiJson](#modelapijson) & object |
+| 403 | Forbidden | [model.ApiJson](#modelapijson) & object |
+| 404 | Not Found | [model.ApiJson](#modelapijson) & object |
+| 422 | Unprocessable Entity | [model.ApiJson](#modelapijson) & object |
+| 500 | Internal Server Error | [model.ApiJson](#modelapijson) & object |
+
 ### Models
 
 #### model.AddItemRequest
@@ -1792,31 +2016,6 @@
 | item_id | integer |  | No |
 | num | integer |  | No |
 | price | number |  | No |
-
-#### model.AllAnnounceRequest
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| end_time | integer |  | No |
-| inclusive | boolean |  | No |
-| limit | integer |  | No |
-| offset | integer |  | No |
-| order_by | string |  | No |
-| start_time | integer |  | No |
-| title | string |  | No |
-
-#### model.AllOrderRequest
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| conjunctve | boolean |  | No |
-| limit | integer |  | No |
-| offset | integer |  | No |
-| order_by | string |  | No |
-| status | integer |  | No |
-| tags | [ integer ] | 若干 Tag 的 ID | No |
-| title | string |  | No |
-| user_id | integer |  | No |
 
 #### model.AnnounceJson
 
@@ -1866,15 +2065,22 @@
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | content | string |  | Yes |
-| end_time | integer |  | No |
-| start_time | integer |  | No |
+| end_time | integer | unix timestamp in seconds (UTC); -1代表不限; 含本数; 必须大于start | Yes |
+| start_time | integer | unix timestamp in seconds (UTC); -1代表不限; 含本数 | Yes |
 | title | string |  | Yes |
 
 #### model.CreateCommentRequest
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| content | string |  | No |
+| content | string |  | Yes |
+
+#### model.CreateDivisionRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| name | string |  | Yes |
+| parent_id | integer |  | No |
 
 #### model.CreateItemRequest
 
@@ -1890,7 +2096,7 @@
 | address | string |  | Yes |
 | contact_name | string |  | Yes |
 | contact_phone | string |  | Yes |
-| content | string |  | Yes |
+| content | string |  | No |
 | tags | [ integer ] | 若干 Tag 的 ID | No |
 | title | string |  | Yes |
 
@@ -1902,12 +2108,14 @@
 | inheritance | [ string ] |  | No |
 | name | string |  | Yes |
 | permissions | [ string ] |  | No |
+| position | integer |  | No |
 
 #### model.CreateTagRequest
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| level | integer |  | No |
+| congener | integer | 允许与同Sort的Tag共存的数量 0:不限 n:只允许n个(含自身) | No |
+| level | integer |  | Yes |
 | name | string |  | Yes |
 | sort | string |  | Yes |
 
@@ -1924,6 +2132,15 @@
 | real_name | string |  | No |
 | role_name | string |  | No |
 
+#### model.DivisionJson
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| children | [ [model.DivisionJson](#modeldivisionjson) ] |  | No |
+| id | integer |  | No |
+| name | string |  | No |
+| parent_id | integer | 父分组ID | No |
+
 #### model.ItemJson
 
 | Name | Type | Description | Required |
@@ -1938,7 +2155,7 @@
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | account | string |  | Yes |
-| password | string |  | No |
+| password | string |  | Yes |
 
 #### model.OrderJson
 
@@ -1946,7 +2163,7 @@
 | ---- | ---- | ----------- | -------- |
 | address | string |  | No |
 | allow_comment | boolean |  | No |
-| appraise | integer |  | No |
+| appraisal | integer |  | No |
 | comments | [ [model.CommentJson](#modelcommentjson) ] |  | No |
 | contact_name | string |  | No |
 | contact_phone | string |  | No |
@@ -1978,15 +2195,6 @@
 | phone | string |  | No |
 | real_name | string |  | No |
 
-#### model.RepairerOrderRequest
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| current | boolean |  | No |
-| limit | integer |  | No |
-| offset | integer |  | No |
-| order_by | string |  | No |
-
 #### model.RoleJson
 
 | Name | Type | Description | Required |
@@ -2002,6 +2210,7 @@
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
+| congener | integer | 允许与同Sort的Tag共存的数量 0:不限 n:只允许n个(含自身) | No |
 | id | integer |  | No |
 | level | integer |  | No |
 | name | string |  | No |
@@ -2012,9 +2221,16 @@
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | content | string |  | No |
-| end_time | integer |  | No |
-| start_time | integer |  | No |
+| end_time | integer | unix timestamp in seconds (UTC); -1代表不限; 含本数 | Yes |
+| start_time | integer | unix timestamp in seconds (UTC); -1代表不限; 含本数 | Yes |
 | title | string |  | No |
+
+#### model.UpdateDivisionRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| name | string |  | No |
+| parent_id | integer |  | No |
 
 #### model.UpdateOrderRequest
 
@@ -2037,6 +2253,7 @@
 | del_inheritance | [ string ] |  | No |
 | del_permissions | [ string ] |  | No |
 | display_name | string |  | Yes |
+| position | integer |  | No |
 
 #### model.UpdateUserRequest
 
@@ -2055,7 +2272,8 @@
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| display_name | string |  | No |
+| display_name | string | 昵称 | No |
+| division | [model.DivisionJson](#modeldivisionjson) |  | No |
 | email | string |  | No |
 | id | integer |  | No |
 | login_time | integer | unix timestamp in seconds (UTC) | No |
@@ -2065,17 +2283,20 @@
 | role | [model.RoleJson](#modelrolejson) |  | No |
 | user_role | string |  | No |
 
-#### model.UserOrderRequest
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| limit | integer |  | No |
-| offset | integer |  | No |
-| order_by | string |  | No |
-| status | integer |  | No |
-
 #### model.WxLoginRequest
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | code | string |  | Yes |
+
+#### model.WxRegisterRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| code | string |  | Yes |
+| display_name | string |  | Yes |
+| email | string |  | No |
+| name | string |  | Yes |
+| password | string |  | Yes |
+| phone | string |  | No |
+| real_name | string |  | No |
